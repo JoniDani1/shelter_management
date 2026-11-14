@@ -48,6 +48,18 @@ $('signin-btn').addEventListener('click', async () => {
   }
 });
 
+$('email-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('signin-error').textContent = '';
+  try {
+    await access.signInWithEmail($('email-input').value, $('password-input').value);
+  } catch (err) {
+    $('signin-error').textContent = ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(err.code)
+      ? 'Wrong email or password.'
+      : `Sign-in failed: ${err.message}`;
+  }
+});
+
 $('signout').addEventListener('click', () => access.signOut());
 
 $('picker-search').addEventListener('input', (e) => {

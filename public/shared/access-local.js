@@ -6,6 +6,7 @@ export default {
     return () => {};
   },
   async signIn() {},
+  async signInWithEmail() {},
   async signOut() {},
   watchAccess(user, callback) {
     callback({ role: 'admin', shelterIds: [] });

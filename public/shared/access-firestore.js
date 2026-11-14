@@ -9,7 +9,7 @@
 //                        every shelter), even before its first login. Managed only with
 //                        admin credentials (scripts/set-admin.js), never in the repo.
 import {
-  GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+  GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
 import {
   doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp,
@@ -42,6 +42,11 @@ export default {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
     return signInWithPopup(auth, provider);
+  },
+
+  // Fallback for demo accounts created by an admin (Email/Password provider).
+  signInWithEmail(email, password) {
+    return signInWithEmailAndPassword(auth, email.trim(), password);
   },
 
   signOut() {

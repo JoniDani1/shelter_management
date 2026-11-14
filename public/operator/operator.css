@@ -106,3 +106,8 @@ button.ghost { font: inherit; font-weight: 700; font-size: 15px; background: tra
 .picker-list .empty { color: var(--muted); }
 .workspace-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 12px; }
 .workspace-head .conn { margin: 0; }
+
+.email-login { margin-top: 18px; }
+.email-login summary { cursor: pointer; color: var(--brand); font-weight: 700; font-size: 16px; }
+.email-login form { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.email-login input { font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; min-width: 220px; }
